@@ -257,16 +257,10 @@ from tailor.exporter import export_text, export_docx, generate_output_name
 
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
+api_key = os.getenv("GROQ_API_KEY", "")
+
 with st.sidebar:
     st.markdown("### ⚙️ Configuration")
-
-    api_key = st.text_input(
-        "Groq API Key",
-        value=os.getenv("GROQ_API_KEY", ""),
-        type="password",
-        placeholder="gsk_...",
-        help="Get your free key at console.groq.com",
-    )
 
     model = st.selectbox(
         "Model",
